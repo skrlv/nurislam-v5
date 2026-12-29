@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e4d9">
+<meta name="robots" content="noindex,nofollow">
+<title>Демо · Перед выездом · Нурислам Магомедов · Прокат автомобилей в Дагестане</title>
+<meta name="description" content="Rolls-Royce, Maybach и Mercedes-Benz для свадьбы, встречи или праздника. Посмотрите выезды Нурислама, соберите кортеж и уточните дату.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="court.css"><link rel="stylesheet" href="hardware.css">
+
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="v3.css"><link rel="stylesheet" href="v4.css">
+<link rel="preload" as="image" href="posters/d3.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="posters/m3.webp" media="(max-aspect-ratio:1/1)">
+<meta name="referrer" content="no-referrer">
+<script defer src="frames.js"></script>
+<script defer src="order.js"></script>
+<script defer src="stories.js"></script>
+<script defer src="drive.js"></script>
+</head>
+<body><main id="court"><canvas id="drawing" aria-hidden="true"></canvas>
+<picture id="art"><source id="mobileSource" media="(max-aspect-ratio: 1/1)" srcset="posters/m3.webp"><img id="first" fetchpriority="high" alt="Кортеж из трёх автомобилей у каменных ворот Дербента" src="posters/d3.webp"></picture>
+<div id="touch" role="group" aria-label="Автомобили во дворе"></div>
+<div id="hint" hidden></div>
+<div id="instrument">
+<header id="identity"><img src="mark.svg" width="56" height="70" alt=""><div><h1>Нурислам<br>Магомедов</h1><p>Прокат автомобилей в Дагестане</p></div></header>
+<nav><button class="text" id="garage" aria-haspopup="dialog">Автопарк</button><button class="text" id="trips">Выезды</button><button class="text" id="profile">О Нурисламе</button><a class="text" id="quick" href="https://wa.me/79285555500" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+<div class="switches"><span class="label">Сколько машин?</span>
+<div class="keys">
+  <button type="button" data-key="1" aria-pressed="false"><span>1</span></button>
+  <button type="button" data-key="3" aria-pressed="true"><span>3</span></button>
+  <button type="button" data-key="9" aria-pressed="false"><span>9</span></button>
+</div><button id="change" class="text">Изменить состав</button></div>
+<button type="button" id="dateKey"><span>Уточнить дату</span></button>
+</div>
+<section id="inspection" aria-label="Осмотр автомобиля" hidden>
+  <div class="caption"><button class="text" id="yardBack">Во двор</button><button class="text" id="switchCar">Автопарк</button><h2 id="carName"></h2></div>
+  <button class="text" id="resetLook" hidden title="Осмотр мышью или пальцем. Масштаб двумя пальцами или колёсиком">Вернуть ракурс</button>
+  <div class="vehicleActions">
+    <div id="interiorPoints" role="group" aria-label="Точка обзора" hidden>
+      <button class="text" data-view="row">Задний ряд</button>
+      <button class="text" data-view="wheel">За рулём</button>
+      <button class="text" data-view="detail">Детали салона</button>
+    </div>
+    <div class="look">
+      <button id="swing" class="text">Открыть дверь</button><button id="inside" class="text">Посмотреть салон</button>
+      <button id="rotate" class="text">Повернуть</button><button id="pictures" class="text">Фотографии</button>
+    </div>
+    <div class="deal">
+      <button id="addCar" class="text">Добавить в кортеж</button><button id="onlyCar" class="text">Выбрать только эту машину</button>
+      <button id="chooseCar">Уточнить дату</button>
+    </div>
+  </div>
+</section>
+<p id="selection" hidden></p>
+<div id="portal" aria-hidden="true" hidden></div>
+<button id="sunset" role="switch" aria-label="Вечер" aria-checked="false" hidden><span>День</span><i></i><span>Вечер</span></button>
+<div id="lens" aria-hidden="true"></div>
+<div id="notice" role="status" hidden></div>
+<dialog id="fleet" class="paper" aria-labelledby="fleetTitle">
+  <div class="paperHead"><img src="mark.svg" width="32" height="40" alt=""><button type="button" class="text" id="fleetBack">Закрыть</button></div>
+  <h2 id="fleetTitle" tabindex="-1" autofocus>Автопарк</h2>
+  <p>Выберите машину для осмотра. Состав кортежа сохранится.</p>
+  <div id="fleetList"></div>
+  <p class="paperHint">Машины во дворе показаны в 3D. Цвет, комплектацию и наличие на нужную дату уточните у Нурислама.</p>
+</dialog>
+</main>
+<dialog id="booking" class="paper" aria-labelledby="orderTitle">
+  <div class="paperHead">
+    <img src="mark.svg" width="32" height="40" alt="Нурислам Магомедов">
+    <button type="button" class="text" data-dismiss>Закрыть</button>
+  </div>
+  <form id="order" method="dialog">
+    <h2 id="orderTitle" tabindex="-1" autofocus>Ваша поездка</h2>
+    <div class="paperLine">
+      <span>Автомобили</span>
+      <button type="button" id="editCars" aria-haspopup="dialog" aria-controls="composition">Изменить состав</button>
+    </div>
+    <p id="summary" aria-live="polite"></p>
+    <div id="example" hidden>
+      <img width="39" height="52" alt="">
+      <a target="_blank" rel="noopener noreferrer"><span></span></a>
+      <button type="button" aria-label="Убрать пример">Убрать</button>
+    </div>
+    <fieldset id="occasion">
+      <legend>Повод</legend>
+      <div>
+        <label><input type="radio" name="event" value="wedding" checked><span>Свадьба</span></label>
+        <label><input type="radio" name="event" value="meeting"><span>Встреча</span></label>
+        <label><input type="radio" name="event" value="party"><span>Праздник</span></label>
+        <label><input type="radio" name="event" value="other"><span>Другое</span></label>
+      </div>
+    </fieldset>
+    <div class="paperFields">
+      <label>Дата подачи<input name="date" type="date" required></label>
+      <label>Время, если известно<input name="time" type="time"></label>
+      <label>Откуда<input name="from" placeholder="Город или адрес" maxlength="180" required></label>
+      <label>Куда<input name="to" placeholder="Город или адрес" maxlength="180" required></label>
+      <label>Ваше имя<input name="name" placeholder="Имя" autocomplete="name" maxlength="80" required></label>
+      <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+7 000 000 00 00" required></label>
+      <label>Пожелания<textarea name="comment" maxlength="1000" rows="2" placeholder="Остановки, ожидание, цвет салона"></textarea></label>
+    </div>
+    <div id="issue" role="alert"></div>
+    <p class="paperHint" id="explainer">Демоверсия. Текст останется в браузере, пока вы не откроете WhatsApp. Сайт не бронирует машины и не сохраняет заявку.</p>
+    <button type="submit" id="submit" class="inkPress">Подготовить сообщение</button>
+  </form>
+  <section id="receipt" hidden>
+    <h2 tabindex="-1" id="resultTitle"></h2>
+    
+    <p id="resultHint"></p>
+    <div id="letter"></div>
+    <a class="inkPress" id="send" target="_blank" rel="noopener noreferrer">Открыть WhatsApp</a>
+    <div class="paperActions">
+      <button type="button" id="copy">Скопировать текст</button>
+      <button type="button" id="restart">Новая заявка</button>
+    </div>
+  </section>
+</dialog>
+<dialog id="composition" class="paper" aria-labelledby="lineupTitle">
+  <div class="paperHead">
+    <img src="mark.svg" width="32" height="40" alt="Нурислам Магомедов">
+    <button type="button" class="text" data-dismiss>Закрыть</button>
+  </div>
+  <h2 id="lineupTitle" tabindex="-1" autofocus>Состав кортежа</h2>
+  <div class="paperLine">
+    <span id="amount" aria-live="polite"></span><button type="button" id="undoCars">Отменить</button>
+    <button type="button" id="resetCars">Сбросить</button>
+  </div>
+  <div id="kits" role="group" aria-label="Готовый состав">
+    <button type="button" data-kit="1">Одна машина</button>
+    <button type="button" data-kit="3">Три</button>
+    <button type="button" data-kit="9">Девять</button>
+  </div>
+  <div id="counts"></div>
+  <button id="helpCars" type="button">Попросить подобрать автомобили</button>
+  <p id="composeHint" class="paperHint">Укажите желаемый состав. Наличие машин на вашу дату уточнит Нурислам.</p>
+  <button type="button" id="applyCars" class="inkPress">Показать во дворе</button>
+</dialog>
+<dialog id="stories" aria-labelledby="storyHeading">
+  <section id="storyAlbum" hidden>
+    <header class="story-mast"><h2 id="albumTitle" tabindex="-1">Выезды</h2><button class="text" data-court>Во двор</button></header>
+    <p id="albumNote" hidden></p>
+    <div id="storyPrints"></div>
+    <div class="story-ends"><button class="text" id="albumMore">Все выезды</button><button class="text" data-court>Во двор</button></div>
+  </section>
+  <section id="storyFilm" hidden>
+    <div id="storyMedia"></div>
+    <header class="story-film-nav">
+      <button type="button" id="allStories">Выезды</button>
+      <button type="button" data-court>Во двор</button>
+    </header>
+    <div class="story-caption">
+      <h2 id="storyHeading" tabindex="-1" aria-live="polite"></h2>
+      <p id="storyText"></p>
+      <div class="story-media-actions">
+        <button type="button" id="playStory" hidden>Пауза</button>
+        <a id="storyOriginal" target="_blank" rel="noopener noreferrer">В Instagram</a>
+      </div>
+    </div>
+    <button type="button" id="likeThis">Хочу так же</button>
+  </section>
+  <article id="storyAbout" hidden>
+    <div id="storyPortrait"><img id="storyDriver" width="1290" height="1720" alt="За рулём Rolls-Royce с оранжевой кожаной обивкой"></div>
+    <div class="story-page">
+      <header><img src="mark.svg" width="42" height="52" alt=""><button class="text" data-court>Во двор</button></header>
+      <div class="story-copy">
+        <h2 id="storyName" tabindex="-1">Нурислам<br>Магомедов</h2>
+        <p>«Меня зовут Нурислам. Я занимаюсь прокатом Rolls-Royce».</p>
+        <p>Так Нурислам <a href="https://www.instagram.com/p/DXKcq3JDMpN/" target="_blank" rel="noopener noreferrer">знакомится с подписчиками</a>. Он говорит и о том, что обычно остаётся за кадром, от расходов на содержание машины до рисков проката.</p>
+        <p>В <a href="https://www.instagram.com/p/DXzZAGVMPBa/" target="_blank" rel="noopener noreferrer">истории покупки Ghost</a> Нурислам с собеседником вспоминают долгие переговоры. Когда наконец договорились, Rolls-Royce отправили на автовозе.</p>
+        <div class="contactPrint"><img loading="lazy" alt="Ghost перед выездом" src="media/small/60-448.webp"><img loading="lazy" alt="Кортеж в Махачкале" src="media/small/02-448.webp"></div>
+        <p>К Нурисламу обращаются, когда нужны машины для свадьбы, встречи или праздника. В <a href="https://www.instagram.com/p/DKwsbKsNu5M/" target="_blank" rel="noopener noreferrer">одном из выездов</a> собрали девять автомобилей, включая четыре Rolls-Royce.</p>
+        <p>У ворот Нарын-Калы один Rolls-Royce сняли через открытую дверь другого. В ролике <button id="watchBehind">«За кадром»</button> видно, как оператор со стабилизатором обходит машины.</p>
+      </div>
+      <footer><a class="text" href="https://www.instagram.com/nurislam.magomedow/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="text" href="https://wa.me/79285555500" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a><a class="text" href="credits.html" target="_blank" rel="noopener noreferrer">Авторы моделей</a></footer>
+    </div>
+  </article>
+</dialog>
+</body></html>

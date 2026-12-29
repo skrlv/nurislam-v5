@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" fill="none">
+  <title>Нурислам Магомедов</title>
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2=".58">
+      <stop stop-color="#252422"/>
+      <stop offset=".25" stop-color="#4b4943"/>
+      <stop offset=".39" stop-color="#22211e"/>
+      <stop offset=".67" stop-color="#181817"/>
+      <stop offset=".84" stop-color="#4b4842"/>
+      <stop offset="1" stop-color="#242321"/>
+    </linearGradient>
+    <path id="nm" fill-rule="evenodd" d="M2 96V40Q2 16 40 2Q78 16 78 40V96H2ZM7 91H73V40Q73 20 40 7Q7 20 7 40V91ZM13 85V39Q13 24 40 13Q67 24 67 39V85H60V45L51 70L41 38V85H35L20 47V85H13ZM20.5 32L34 66V22.5Q24 27.2 20.5 32ZM42.5 21L51 50L59.5 32Q54 25.6 42.5 21Z"/>
+  </defs>
+  <use href="#nm" fill="#1c1915" transform="translate(0 .84)"/>
+  <use href="#nm" fill="#fffef9" transform="translate(-.5 -.85)"/>
+  <use href="#nm" fill="url(#steel)"/>
+</svg>

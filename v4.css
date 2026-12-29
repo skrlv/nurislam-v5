@@ -1,0 +1,20 @@
+#resetLook{position:absolute;right:var(--edge);top:calc(var(--base) + env(safe-area-inset-top) + 47px);min-height:36px;letter-spacing:-.035em;font-size:14px}
+#court[data-cabin] #inspection{color:#fff9ee;background:linear-gradient(180deg,#100e0dd4,transparent 21%,transparent 68%,#0e0b0abf 88%,#0b0808ed)}
+#court[data-cabin] #inspection button:not(#chooseCar),#court[data-cabin] #carName,#court[data-cabin] #sunset{color:#fff7ec;text-shadow:0 1px 6px #000,0 0 2px #0009}
+#court[data-cabin] #inspection [data-view][aria-pressed=true]{color:#f8c5a2;text-decoration-color:currentColor}
+#court[data-cabin] #resetLook::before{display:inline-block;content:"";height:.62em;width:.62em;vertical-align:.025em;border:1px solid;border-radius:50%;background:radial-gradient(circle,currentColor 1px,transparent 1.6px);margin-right:.47em}
+#court[data-cabin] #inspection .look{gap:32px}
+#court[data-cabin] #inspection .vehicleActions{gap:2px}
+#court[data-cabin] #interiorPoints{padding-bottom:0}
+#court[data-cabin] #touch{cursor:move}
+#court[data-cabin] #inspection #carName{font-size:clamp(25px,3vw,46px)}
+@media(max-aspect-ratio:1/1),(max-width:750px){
+ #court[data-cabin] #inspection{background:linear-gradient(180deg,#0a0807e0,transparent 23%,transparent 56%,#080707df 83%,#0c0a08)}
+ #court[data-cabin] #inspection .look{gap:0}
+ #court[data-cabin] #inspection #carName{font-size:clamp(21px,6.4vw,32px);max-width:100%;margin-top:7px}
+ #resetLook{font-size:12px;right:auto;left:var(--edge);top:calc(var(--base) + env(safe-area-inset-top) + 80px)}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){#resetLook{right:var(--edge);left:auto;top:calc(var(--base) + 33px)}}
+@media(min-aspect-ratio:1/1) and (min-width:760px){
+ #court:not(.dark):not([data-cabin]) #inspection{background:linear-gradient(180deg,#f3eae1ed,transparent 21%,transparent 72%,#f0e6d7ce 84%,#f3eaddfc)}
+}
